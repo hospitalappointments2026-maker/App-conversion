@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web-to-Mobile App Conversion Guide — Praneeth Kumar Kotha (u2962811)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-700 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Top Sticky Web Page Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="smartphone" class="w-5 h-5 text-blue-400"></i>
+        </div>
+        <div>
+          <span class="text-sm font-extrabold text-slate-900 tracking-tight block leading-none">CDT Maker Club</span>
+          <span class="text-[11px] font-medium text-slate-500">University of East London</span>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
+        <a href="#architecture" class="hover:text-blue-600 transition">1. Architecture</a>
+        <a href="#breakdown" class="hover:text-blue-600 transition">2. Technical Steps</a>
+        <a href="#packaging" class="hover:text-blue-600 transition">3. APK / IPA Build</a>
+      </div>
+      <span class="text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-full">
+        u2962811
+      </span>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="inline-flex items-center gap-2 bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-5">
+        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+        <span>Technical Architecture &amp; Deployment Guide</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight max-w-3xl">
+        Web-to-Mobile App Conversion Guide
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+        How three desktop web applications—<strong>Hospital Appointment Management</strong>, <strong>Expense Tracker</strong>, and <strong>Online Food Ordering</strong>—were engineered into an offline-ready, installable mobile app inside a single self-contained HTML file.
+      </p>
+
+      <!-- Metadata Cards -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Author &amp; Student ID</p>
+          <p class="text-sm font-bold text-white mt-1">Praneeth Kumar Kotha (<code>u2962811</code>)</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Institution &amp; Programme</p>
+          <p class="text-sm font-bold text-white mt-1">University of East London (UEL) — CDT Maker Club</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Reference Application File</p>
+          <p class="text-sm font-bold text-blue-300 mt-1"><code>CDT_Maker_Club_Mobile_App_2.html</code></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Web Page Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-14">
+
+    <!-- SECTION 1: OVERVIEW OF THE CONVERSION ARCHITECTURE -->
+    <section id="architecture" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">1</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Overview of the Conversion Architecture</h2>
+      </div>
+      <p class="text-slate-600 leading-relaxed mb-6">
+        Standard desktop web applications rely on multi-page navigation, wide horizontal layouts, and transient browser state. To convert your three CDT Maker Club projects (<strong>Hospital Appointment Management System</strong>, <strong>Expense Tracker System</strong>, and <strong>Online Food Ordering System</strong>) into a mobile app inside a single self-contained HTML file, four structural transformations were implemented:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-blue-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">1. Responsive Mobile App Shell &amp; Bottom Tab Bar</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Delivers native mobile ergonomics with a fixed mobile container and thumb-accessible bottom navigation tabs.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-emerald-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">2. Single-Page Application (SPA) View Switching</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Provides zero-latency tab transitions between all modules without triggering full HTTP page reloads.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-purple-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">3. Offline-First <code>localStorage</code> State Engine</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Ensures persistent client-side storage for bookings and financial entries even when offline.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-amber-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+            <i data-lucide="package-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">4. PWA &amp; Native Store Wrapper Readiness</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Supports instant home-screen installation and direct compilation into Android (<code>.APK</code>) and iOS (<code>.IPA</code>) binaries.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STEP-BY-STEP TECHNICAL BREAKDOWN -->
+    <section id="breakdown" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">2</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Step-by-Step Technical Breakdown</h2>
+      </div>
+
+      <!-- Step 1 -->
+      <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-lg">Step 1</span>
+          <span class="text-xs font-medium text-slate-400"><code>&lt;head&gt;</code> Viewport &amp; PWA Meta Tags</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Mobile Viewport &amp; Native App Meta Configuration</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          In the <code>&lt;head&gt;</code> section of the HTML file, mobile-specific meta tags prevent accidental pinch-zooming on form inputs and instruct iOS Safari and Android Chrome to hide browser toolbars when launched from the home screen:
+        </p>
+        <div class="relative group">
+          <button onclick="copyCode('code-step1', this)" class="absolute top-3 right-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 transition">
+            Copy Code
+          </button>
+          <pre id="code-step1" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /&gt;
+&lt;meta name="apple-mobile-web-app-capable" content="yes" /&gt;
+&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" /&gt;
+&lt;meta name="theme-color" content="#0f172a" /&gt;</code></pre>
+        </div>
+        <ul class="space-y-2 text-sm text-slate-600 list-disc pl-5">
+          <li><strong><code>user-scalable=no</code>:</strong> Prevents viewport zooming when tapping text inputs on mobile keyboards.</li>
+          <li><strong><code>apple-mobile-web-app-capable</code>:</strong> Enables full-screen standalone launch mode on iOS devices.</li>
+          <li><strong><code>theme-color</code>:</strong> Colors the mobile device status bar (<code>#0f172a</code>) to match the top app header seamlessly.</li>
+        </ul>
+      </article>
+
+      <!-- Step 2 -->
+      <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg">Step 2</span>
+          <span class="text-xs font-medium text-slate-400">Mobile Shell Layout</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">App Shell &amp; Thumb-Friendly Bottom Navigation</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Instead of a desktop top navbar or separate <code>.html</code> pages, the UI is enclosed in a fixed-height flex container (<code>max-w-md</code>) with a scrollable <code>&lt;main&gt;</code> viewport and a pinned bottom <code>&lt;nav&gt;</code> bar:
+        </p>
+        <ul class="space-y-2 text-sm text-slate-600 list-disc pl-5">
+          <li><strong>Top Status Header:</strong> Displays the app title, UEL student credentials, and an <strong>Install App</strong> trigger button.</li>
+          <li><strong>Scrollable Content Area (<code>flex-1 overflow-y-auto pb-24</code>):</strong> Allows smooth vertical scrolling without hiding the bottom navigation bar.</li>
+          <li><strong>Pinned Bottom Tab Bar (<code>grid-cols-4 fixed/absolute bottom-0</code>):</strong> Gives one-thumb access to <strong>Hospital</strong>, <strong>Expenses</strong>, <strong>Food Order</strong>, and <strong>App Guide</strong>.</li>
+        </ul>
+      </article>
+
+      <!-- Step 3 -->
+      <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-lg">Step 3</span>
+          <span class="text-xs font-medium text-slate-400">DOM View Routing</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Single-Page View Switching (SPA Logic)</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          All three applications and the documentation guide live inside <code>&lt;section class="view-section"&gt;</code> blocks within the same HTML document. Tapping a bottom navigation button executes <code>switchTab(tabName, btn)</code>:
+        </p>
+        <div class="relative group">
+          <button onclick="copyCode('code-step3', this)" class="absolute top-3 right-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 transition">
+            Copy Code
+          </button>
+          <pre id="code-step3" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>function switchTab(tabName, btn) {
+  document.querySelectorAll('.view-section').forEach(el =&gt; el.classList.remove('active'));
+  document.getElementById('view-' + tabName).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b =&gt; b.classList.remove('app-tab-active'));
+  btn.classList.add('app-tab-active');
+}</code></pre>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          This eliminates HTTP page reloads and delivers instant native-like transitions using a lightweight CSS keyframe animation (<code>fadeIn</code>).
+        </p>
+      </article>
+
+      <!-- Step 4 -->
+      <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700 bg-purple-50 px-3 py-1 rounded-lg">Step 4</span>
+          <span class="text-xs font-medium text-slate-400">Client-Side Persistence</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Offline-First <code>localStorage</code> Persistence</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Mobile apps must keep user records intact even when network connectivity drops. Both the Hospital Appointment scheduler and the Expense Tracker ledger serialize state directly into the device's <code>localStorage</code>:
+        </p>
+        <ul class="space-y-2 text-sm text-slate-600 list-disc pl-5">
+          <li><strong>Appointments (<code>cdt_appts</code>):</strong> Stores booked specialist visits (<code>APT-101</code>, etc.), validates against doctor/date/time slot conflicts before saving, and updates immediately upon cancellation.</li>
+          <li><strong>Financial Ledger (<code>cdt_txs</code>):</strong> Persists income and expenditure records and recalculates the net GBP (<code>&pound;</code>) balance dynamically on every mutation.</li>
+        </ul>
+      </article>
+
+      <!-- Step 5 -->
+      <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-lg">Step 5</span>
+          <span class="text-xs font-medium text-slate-400">Blob Web App Manifest</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Dynamic Web App Manifest &amp; Install Prompt</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          To make the single HTML file installable without requiring a separate <code>manifest.json</code> server file, a JSON manifest is generated dynamically via a JavaScript <code>Blob</code> and attached to <code>&lt;head&gt;</code>:
+        </p>
+        <div class="relative group">
+          <button onclick="copyCode('code-step5', this)" class="absolute top-3 right-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 transition">
+            Copy Code
+          </button>
+          <pre id="code-step5" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>const manifestObj = {
+  name: "CDT Maker Club Suite",
+  short_name: "CDT App",
+  start_url: ".",
+  display: "standalone",
+  background_color: "#0f172a",
+  theme_color: "#0f172a"
+};
+const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+const manifestLink = document.createElement('link');
+manifestLink.rel = 'manifest';
+manifestLink.href = URL.createObjectURL(manifestBlob);
+document.head.appendChild(manifestLink);</code></pre>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 3: NATIVE STORE PACKAGING -->
+    <section id="packaging" class="scroll-mt-24">
+      <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-9 shadow-lg space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-blue-500 text-white font-extrabold text-sm flex items-center justify-center">3</span>
+          <h2 class="text-2xl font-extrabold tracking-tight">Converting the HTML File into Android (<code>.APK</code>) &amp; iOS (<code>.IPA</code>) Store Apps</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Because all layout, icons, logic, and storage are self-contained inside <code>CDT_Maker_Club_Mobile_App_2.html</code>, you can package it into a native store binary using <strong>Capacitor</strong>:
+        </p>
+
+        <ol class="space-y-4 text-sm text-slate-200 list-decimal pl-5">
+          <li>
+            Create a project folder and place your HTML file inside a <code>www/</code> subfolder renamed as <code>index.html</code>.
+          </li>
+          <li>
+            <span class="block mb-2">Initialize Capacitor and add native platforms:</span>
+            <div class="relative">
+              <button onclick="copyCode('code-cap', this)" class="absolute top-3 right-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 transition">
+                Copy CLI
+              </button>
+              <pre id="code-cap" class="bg-slate-950 text-emerald-300 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto border border-slate-800 leading-relaxed"><code>npm init -y
+npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/ios
+npx cap init "CDT Maker Club" "uk.ac.uel.cdtmakerclub" --web-dir=www
+npx cap add android
+npx cap add ios</code></pre>
+            </div>
+          </li>
+          <li>
+            <span class="block mb-2">Open the native IDE to build and sign your mobile app:</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                <p class="font-bold text-white text-sm">Android Studio (Windows / macOS / Linux)</p>
+                <p class="text-xs text-slate-300 mt-1">Run <code class="text-blue-300">npx cap open android</code> &rarr; <strong>Build &gt; Build Bundle(s) / APK(s)</strong></p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                <p class="font-bold text-white text-sm">Xcode (macOS)</p>
+                <p class="text-xs text-slate-300 mt-1">Run <code class="text-blue-300">npx cap open ios</code> &rarr; <strong>Product &gt; Archive</strong></p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong>University of East London (UEL)</strong> — CDT Maker Club Industrial Placement</p>
+      <p>Praneeth Kumar Kotha (<code>u2962811</code>)</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    function copyCode(elementId, btn) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => { btn.innerText = orig; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
